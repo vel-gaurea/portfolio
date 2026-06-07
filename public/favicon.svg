@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C5CFC"/>
+      <stop offset="100%" stop-color="#5533DD"/>
+    </linearGradient>
+    <clipPath id="vClip">
+      <path d="M22,24 L42,24 L60,80 L78,24 L98,24 L66,96 L54,96 Z"/>
+    </clipPath>
+  </defs>
+  <rect width="120" height="120" rx="26" fill="url(#purpleGrad)"/>
+  <path d="M22,24 L42,24 L60,80 L78,24 L98,24 L66,96 L54,96 Z" fill="#ffffff"/>
+  <path d="M58,24 L70,24 L40,96 L28,96 Z" fill="#6044E8" clip-path="url(#vClip)"/>
+</svg>
