@@ -11,11 +11,11 @@ const ProjectDetails = ({
 }) => {
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center w-full h-full overflow-hidden backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center w-full h-full p-4 overflow-hidden backdrop-blur-sm"
       onClick={(e) => e.target === e.currentTarget && closeModal()}
     >
       <motion.div
-        className="relative max-w-2xl border shadow-sm rounded-2xl bg-gradient-to-l from-midnight to-navy border-white/10"
+        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto border shadow-sm rounded-2xl bg-gradient-to-l from-midnight to-navy border-white/10"
         initial={{ opacity: 0, scale: 0.5 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.2 }}
@@ -35,8 +35,8 @@ const ProjectDetails = ({
               {subDesc}
             </p>
           ))}
-          <div className="flex items-center justify-between mt-4">
-            <div className="flex gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-4 mt-4">
+            <div className="flex flex-wrap gap-3">
               {tags.map((tag) => (
                 <img
                   key={tag.id}

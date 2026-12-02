@@ -13,15 +13,20 @@ const Project = ({
   const [isOpen, setIsOpen] = useState(false);
 
   // useCallback so these don't recreate on every render
-  const handleEnter = useCallback(() => setPreview(image), [image, setPreview]);
+  const handleEnter = useCallback(
+    (e) => {
+      if (e.pointerType === "mouse") setPreview(image);
+    },
+    [image, setPreview]
+  );
   const handleLeave = useCallback(() => setPreview(null), [setPreview]);
 
   return (
     <>
       <div
         className="flex-wrap items-center justify-between py-10 space-y-14 sm:flex sm:space-y-0"
-        onMouseEnter={handleEnter}
-        onMouseLeave={handleLeave}
+        onPointerEnter={handleEnter}
+        onPointerLeave={handleLeave}
       >
         <div>
           <p className="text-2xl">{title}</p>
@@ -32,7 +37,10 @@ const Project = ({
           </div>
         </div>
         <button
-          onClick={() => setIsOpen(true)}
+          onClick={() => {
+            setPreview(null);
+            setIsOpen(true);
+          }}
           className="flex items-center gap-1 hover-animation"  // removed cursor-pointer — fights cursor:none
         >
           Read More
