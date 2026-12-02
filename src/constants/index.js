@@ -132,19 +132,12 @@ export const mySocials = [
 export const experiences = [
   {
     title: "Full Stack Developer",
-    job: "Self-Initiated Projects",
-    date: "2024–Present",
+    job: "Scalix Enterprise Solution LLP · Mumbai, India",
+    date: "Sep 2026–Present",
     contents: [
-      "Built and deployed MediLink, a production-ready healthcare appointment platform with real-time video consultations, role-based dashboards, and a credit-based subscription system using Next.js 15, Vonage SDK, and Neon Postgres.",
-      "Developed JobJump, a full-stack dual-role job portal supporting candidates and recruiters, with Supabase storage, Clerk auth, and validated form handling via React Hook Form + Zod.",
-    ],
-  },
-  {
-    title: "Web Development Intern",
-    job: "Industry Certification – Practical Training",
-    date: "Mar 2024–Apr 2024",
-    contents: [
-      "Got hands-on with web development — learned how to build user-friendly interfaces, worked with real codebases, and got a feel for how projects actually come together end to end.",
+      "Built an email notification matrix and rule-based control system (include/exclude filters) using React, Next.js, TypeScript, and Tailwind CSS so customers can configure recipients for low-balance and credit-change alerts.",
+      "Implemented IPv4/IPv6 blocking and login security across REST APIs to protect tenant accounts from repeated failed login attempts.",
+      "Developed scheduled Python (Frappe) cron jobs for daily pricing updates and a bulk CSV importer for customer groups backed by MariaDB.",
     ],
   },
   {
@@ -189,10 +182,10 @@ export const reviews = [
     img: "https://robohash.org/rahul",
   },
   {
-    name: "Ishika Gadai",
-    username: "@ishika_g",
+    name: "Rohan Gupta",
+    username: "@rohan_g",
     body: "Super clean and loads instantly. You can tell real thought went into this.",
-    img: "https://robohash.org/ishika",
+    img: "https://robohash.org/rohan",
   },
   {
     name: "Piyush Pawar",

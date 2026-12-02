@@ -83,7 +83,7 @@ const Contact = () => {
               name="name"
               type="text"
               className="field-input field-input-focus"
-              placeholder="John Doe"
+              placeholder="Velson"
               autoComplete="name"
               value={formData.name}
               onChange={handleChange}
@@ -99,7 +99,7 @@ const Contact = () => {
               name="email"
               type="email"
               className="field-input field-input-focus"
-              placeholder="JohnDoe@email.com"
+              placeholder="example@gmail.com"
               autoComplete="email"
               value={formData.email}
               onChange={handleChange}

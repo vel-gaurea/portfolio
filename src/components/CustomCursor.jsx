@@ -1,11 +1,29 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+
+const DESKTOP_CURSOR_QUERY =
+  "(min-width: 768px) and (hover: hover) and (pointer: fine)";
+
+const getIsDesktopCursor = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia(DESKTOP_CURSOR_QUERY).matches;
 
 const CustomCursor = () => {
   const cursorRef = useRef(null);
+  const [enabled, setEnabled] = useState(getIsDesktopCursor);
 
   useEffect(() => {
+    const mq = window.matchMedia(DESKTOP_CURSOR_QUERY);
+    const onMediaChange = (e) => setEnabled(e.matches);
+    mq.addEventListener("change", onMediaChange);
+    return () => mq.removeEventListener("change", onMediaChange);
+  }, []);
+
+  useEffect(() => {
+    if (!enabled) return;
+
     const cursor = cursorRef.current;
+    if (!cursor) return;
 
     const onMouseMove = (e) => {
       gsap.to(cursor, {
@@ -20,8 +38,11 @@ const CustomCursor = () => {
 
     return () => {
       window.removeEventListener("mousemove", onMouseMove);
+      gsap.killTweensOf(cursor);
     };
-  }, []);
+  }, [enabled]);
+
+  if (!enabled) return null;
 
   return (
     <div
